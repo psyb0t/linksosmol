@@ -1,7 +1,10 @@
 package httpserver
 
 import (
+	"bufio"
 	"context"
+	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"path/filepath"
@@ -65,6 +68,55 @@ func TestServiceStartsSQLite(t *testing.T) {
 		return resp.StatusCode == http.StatusNoContent && closeErr == nil
 	}, 5*time.Second, 20*time.Millisecond)
 	require.NoError(t, service.Stop(t.Context()))
+	assertRequestDrained(t, address, cancel)
+}
+
+func assertRequestDrained(t *testing.T, address string, cancel context.CancelFunc) {
+	t.Helper()
+
+	const body = `{"code":"shutdown","targetUrl":"https://example.com/"}`
+
+	dialer := &net.Dialer{Timeout: time.Second}
+	conn, err := dialer.DialContext(t.Context(), "tcp", address)
+	require.NoError(t, err)
+
+	defer func() { require.NoError(t, conn.Close()) }()
+
+	require.NoError(t, conn.SetDeadline(time.Now().Add(5*time.Second)))
+	_, err = fmt.Fprintf(conn,
+		"POST /v1/links HTTP/1.1\r\nHost: %s\r\nContent-Type: application/json\r\n"+
+			"X-API-Key: EXAMPLE-DO-NOT-USE-SERVICE-TEST\r\nExpect: 100-continue\r\n"+
+			"Content-Length: %d\r\nConnection: close\r\n\r\n", address, len(body),
+	)
+	require.NoError(t, err)
+
+	reader := bufio.NewReader(conn)
+	info, err := http.ReadResponse(reader, nil)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusContinue, info.StatusCode)
+	require.NoError(t, info.Body.Close())
+
+	cancel()
+	require.Eventually(t, func() bool {
+		probe, err := dialer.DialContext(t.Context(), "tcp", address)
+		if err != nil {
+			return true
+		}
+
+		if err := probe.Close(); err != nil {
+			t.Errorf("close shutdown probe: %v", err)
+		}
+
+		return false
+	}, time.Second, 10*time.Millisecond)
+
+	_, err = io.WriteString(conn, body)
+	require.NoError(t, err)
+
+	result, err := http.ReadResponse(reader, nil)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusCreated, result.StatusCode)
+	require.NoError(t, result.Body.Close())
 }
 
 func TestServiceRejectsUnusableDatabase(t *testing.T) {

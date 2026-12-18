@@ -11,7 +11,7 @@ import (
 	"github.com/psyb0t/linksosmol/internal/pkg/http/api"
 )
 
-//go:embed redirect.html
+//go:embed redirect.html.tpl
 var redirectHTML string
 
 func (h handler) redirect(w http.ResponseWriter, r *http.Request) {

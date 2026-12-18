@@ -5,6 +5,7 @@
 - Manage links from MCP clients over Streamable HTTP at `/v1/mcp` using the existing API key.
 - Package the linksosmol skill for ClawHub, Claude Code, and Codex. Publish the ClawHub plugin and MCP Registry entry on release tags.
 - Add GitHub funding links and Dependabot cooldowns for Go modules and GitHub Actions.
+- Drain active HTTP requests before closing the database during shutdown.
 
 ## v0.1.1
 
