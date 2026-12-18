@@ -42,7 +42,10 @@ func startTestServer(t *testing.T, database db.Database) testServer {
 
 	done := make(chan error, 1)
 
-	go func() { done <- srv.Start(ctx, Router(links.New(database.Gorm), testAPIKey)) }()
+	router, err := Router(links.New(database.Gorm), testAPIKey)
+	require.NoError(t, err)
+
+	go func() { done <- srv.Start(ctx, router) }()
 
 	t.Cleanup(func() {
 		cancel()

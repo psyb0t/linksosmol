@@ -1,0 +1,34 @@
+{
+  "name": "linksosmol",
+  "description": "Manage short links and configurable redirects on a linksosmol server.",
+  "author": {
+    "name": "psyb0t",
+    "url": "https://github.com/psyb0t"
+  },
+  "homepage": "https://psyb0t.github.io/linksosmol/",
+  "license": "MIT",
+  "userConfig": {
+    "endpoint": {
+      "type": "string",
+      "title": "linksosmol MCP endpoint",
+      "description": "Full MCP URL, including /v1/mcp.",
+      "required": true
+    },
+    "apiKey": {
+      "type": "string",
+      "title": "linksosmol API key",
+      "description": "Administrator key for this instance.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "linksosmol": {
+      "type": "http",
+      "url": "${user_config.endpoint}",
+      "headers": {
+        "X-API-Key": "${user_config.apiKey}"
+      }
+    }
+  }
+}

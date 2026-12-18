@@ -46,5 +46,7 @@ func TestPostgreSQLAPI(t *testing.T) {
 	require.NoError(t, err)
 	t.Cleanup(func() { require.NoError(t, database.Close()) })
 
-	exerciseAPI(t, startTestServer(t, database))
+	srv := startTestServer(t, database)
+	exerciseMCP(t, srv)
+	exerciseAPI(t, srv)
 }

@@ -51,11 +51,16 @@ func New(ctx context.Context, address string) (*serbewr.Server, error) {
 	return httpServer, nil
 }
 
-func Router(service *links.Service, key string) *serbewr.Router {
+func Router(service *links.Service, key string) (*serbewr.Router, error) {
 	h := handler{
 		links: service,
 		key:   sha256.Sum256([]byte(key)),
 		page:  template.Must(template.New("redirect").Parse(redirectHTML)),
+	}
+
+	mcpRoute, err := h.mcpRoute()
+	if err != nil {
+		return nil, ctxerrors.Wrap(err, "initialize link MCP endpoint")
 	}
 
 	return &serbewr.Router{
@@ -84,10 +89,11 @@ func Router(service *links.Service, key string) *serbewr.Router {
 					{Method: http.MethodGet, Path: linkPath, Handler: h.get},
 					{Method: http.MethodPatch, Path: linkPath, Handler: h.patch},
 					{Method: http.MethodDelete, Path: linkPath, Handler: h.delete},
+					mcpRoute,
 				},
 			},
 		},
-	}
+	}, nil
 }
 
 func health(w http.ResponseWriter, _ *http.Request) {

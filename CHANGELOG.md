@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.0
+
+- Manage links from MCP clients over Streamable HTTP at `/v1/mcp` using the existing API key.
+- Package the linksosmol skill for ClawHub, Claude Code, and Codex. Publish the ClawHub plugin and MCP Registry entry on release tags.
+- Add GitHub funding links and Dependabot cooldowns for Go modules and GitHub Actions.
+
 ## v0.1.1
 
 - Include the Docker Compose file so `make up` starts the local SQLite stack from a checkout.

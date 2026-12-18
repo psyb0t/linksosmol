@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.psyb0t/linksosmol",
+  "title": "linksosmol",
+  "description": "Create and manage short links with immediate or timed redirects.",
+  "version": "0.0.0",
+  "repository": {
+    "url": "https://github.com/psyb0t/linksosmol",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "docker.io/psyb0t/linksosmol:latest",
+      "runtimeHint": "docker",
+      "runtimeArguments": [
+        {"type": "named", "name": "--publish", "value": "127.0.0.1:8080:8080"},
+        {"type": "named", "name": "--volume", "value": "linksosmol-mcp-data:/data"}
+      ],
+      "packageArguments": [
+        {"type": "positional", "value": "run"}
+      ],
+      "environmentVariables": [
+        {"name": "LINKSOSMOL_LISTEN_ADDRESS", "value": "0.0.0.0:8080"},
+        {"name": "LINKSOSMOL_SQLITE_PATH", "value": "/data/linksosmol.db"},
+        {
+          "name": "LINKSOSMOL_API_KEY",
+          "description": "Set a generated administrator key and use it in the X-API-Key header.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/v1/mcp",
+        "headers": [
+          {
+            "name": "X-API-Key",
+            "description": "Use the same value as LINKSOSMOL_API_KEY.",
+            "isRequired": true,
+            "isSecret": true
+          }
+        ]
+      }
+    }
+  ]
+}

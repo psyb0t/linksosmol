@@ -8,14 +8,16 @@
 [![imported by](https://raw.githubusercontent.com/psyb0t/linksosmol/badges/importers.svg)](https://github.com/psyb0t/linksosmol/blob/badges/importers.md)
 [![Docker Pulls](https://img.shields.io/docker/pulls/psyb0t/linksosmol?style=flat-square)](https://hub.docker.com/r/psyb0t/linksosmol)
 
-Host short URLs on your own domain. Create and manage links through a REST API protected by an API key. A link can send visitors straight to its destination or show a message and a clickable fallback while they wait. Use SQLite for one instance or PostgreSQL for shared storage.
+Host short URLs on your own domain. Manage links through REST or Streamable HTTP MCP using an API key. A link can send visitors straight to its destination or show a message and a clickable fallback while they wait. Use SQLite for one instance or PostgreSQL for shared storage.
 
 ## Contents
 
 - [Run locally](#run-locally)
 - [Create a link](#create-a-link)
+- [Connect an MCP client](#connect-an-mcp-client)
 - [Documentation](#documentation)
 - [Development](#development)
+- [Support](#support)
 
 ## Run locally
 
@@ -45,6 +47,10 @@ curl -fsS http://127.0.0.1:8080/v1/links \
 
 Open `http://127.0.0.1:8080/demo`. Visitors can wait five seconds or follow **click here** immediately. Omit the redirect object to use an immediate 302.
 
+## Connect an MCP client
+
+Use the Streamable HTTP endpoint at `http://127.0.0.1:8080/v1/mcp` and send the same `X-API-Key` header as the REST API. The server exposes tools to create, read, list, update, and delete links. See the [MCP guide](https://psyb0t.github.io/linksosmol/mcp/) for client settings and tool arguments.
+
 ## Documentation
 
 Read the [linksosmol documentation](https://psyb0t.github.io/linksosmol/) for installation, the [management API](https://psyb0t.github.io/linksosmol/http-api/), [redirect modes](https://psyb0t.github.io/linksosmol/redirects/), and [database configuration](https://psyb0t.github.io/linksosmol/configuration/).
@@ -58,3 +64,7 @@ make docs-build
 ```
 
 `make check` runs lint and tests against SQLite. `make test-coverage` also exercises the same HTTP contract against a PostgreSQL test container. `make docs-build` builds the Docusaurus site.
+
+## Support
+
+[GitHub Sponsors](https://github.com/sponsors/psyb0t) · [Buy Me a Coffee](https://www.buymeacoffee.com/psyb0t) · [Monero](https://github.com/psyb0t/sponsors#monero-xmr)

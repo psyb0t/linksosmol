@@ -34,6 +34,8 @@ RUN APP_NAME="$(head -n 1 go.mod | awk '{print $2}' | awk -F'/' '{print $NF}')" 
 # silently picks them up. Bump this deliberately.
 FROM alpine:3.24@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b
 
+LABEL io.modelcontextprotocol.server.name="io.github.psyb0t/linksosmol"
+
 # Install ca-certificates for HTTPS requests
 RUN apk --no-cache add ca-certificates
 
@@ -47,7 +49,7 @@ WORKDIR /app
 COPY --from=builder /app/build/app .
 
 # Change ownership to non-root user
-RUN chown appuser:appuser /app/app
+RUN mkdir /data && chown appuser:appuser /app/app /data
 
 # Switch to non-root user
 USER appuser

@@ -1,0 +1,12 @@
+{
+  "name": "linksosmol",
+  "description": "Manage short links and configurable redirects on a linksosmol server.",
+  "author": {
+    "name": "psyb0t",
+    "url": "https://github.com/psyb0t"
+  },
+  "homepage": "https://psyb0t.github.io/linksosmol/",
+  "license": "MIT",
+  "repository": "https://github.com/psyb0t/linksosmol",
+  "skills": "./skills/"
+}

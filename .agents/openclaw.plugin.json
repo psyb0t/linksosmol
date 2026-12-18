@@ -1,0 +1,13 @@
+{
+  "id": "linksosmol",
+  "name": "linksosmol",
+  "description": "Manage short links and configurable redirects on a linksosmol server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

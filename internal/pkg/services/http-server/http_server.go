@@ -38,7 +38,12 @@ func (s *Service) Run(ctx context.Context) error {
 		return ctxerrors.Wrap(err, "start link database")
 	}
 
-	runErr := httpServer.Start(ctx, server.Router(links.New(database.Gorm), s.cfg.APIKey))
+	router, err := server.Router(links.New(database.Gorm), s.cfg.APIKey)
+	if err != nil {
+		return ctxerrors.Wrap(errors.Join(err, database.Close()), "configure link routes")
+	}
+
+	runErr := httpServer.Start(ctx, router)
 	if ctx.Err() != nil && errors.Is(runErr, context.Canceled) {
 		runErr = nil
 	}

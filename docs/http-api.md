@@ -8,6 +8,8 @@ sidebar_position: 3
 
 Send the administrator key in `X-API-Key`. Send request bodies with `Content-Type: application/json`.
 
+For the same operations through an MCP client, see [MCP](mcp.md).
+
 | Method and path | Success | Behavior |
 | --- | --- | --- |
 | `POST /v1/links` | 201 | Creates a link and returns its management path in `Location`. |

@@ -105,6 +105,7 @@ linters:
             - github.com/spf13/viper
             - github.com/sirupsen/logrus
             - github.com/google/uuid
+            - github.com/modelcontextprotocol/go-sdk/mcp
             - github.com/psyb0t
             - github.com/joho/godotenv
             - github.com/spf13/cobra

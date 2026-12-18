@@ -1,0 +1,20 @@
+{
+  "name": "@psyb0t/linksosmol",
+  "version": "0.0.0",
+  "description": "Manage short links and configurable redirects on a linksosmol server.",
+  "license": "MIT",
+  "homepage": "https://psyb0t.github.io/linksosmol/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/psyb0t/linksosmol.git",
+    "directory": ".agents"
+  },
+  "files": [
+    ".claude-plugin/",
+    ".codex-plugin/",
+    "openclaw.plugin.json",
+    "LICENSE",
+    "README.md",
+    "skills/"
+  ]
+}

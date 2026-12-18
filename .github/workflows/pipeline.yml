@@ -96,3 +96,25 @@ jobs:
     permissions:
       contents: write
     uses: psyb0t/reusable-github-workflows/.github/workflows/release-workflow.yml@master
+
+  publish-to-clawhub:
+    needs: [docker-promote]
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: read
+    uses: psyb0t/reusable-github-workflows/.github/workflows/clawhub-publish.yml@162901c78548da606aab76c47225c291c94e62b8
+    with:
+      cli_version: "0.28.0"
+      skill_names: '["linksosmol"]'
+      plugins_dir: "."
+      plugin_names: '[".agents"]'
+    secrets:
+      clawhub_token: ${{ secrets.CLAWHUB_TOKEN }}
+
+  publish-to-mcp-registry:
+    needs: [docker-promote]
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: read
+      id-token: write
+    uses: psyb0t/reusable-github-workflows/.github/workflows/mcp-registry-publish.yml@162901c78548da606aab76c47225c291c94e62b8
