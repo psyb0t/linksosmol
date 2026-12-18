@@ -1,0 +1,43 @@
+name: linksosmol
+
+services:
+  app:
+    build: .
+    command: ["run"]
+    init: true
+    user: "${LINKSOSMOL_UID:-1000}:${LINKSOSMOL_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid
+    pids_limit: 128
+    cpus: 2
+    mem_limit: 512m
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${LINKSOSMOL_HTTP_PORT:-8080}:8080"
+    environment:
+      LINKSOSMOL_LISTEN_ADDRESS: 0.0.0.0:8080
+      LINKSOSMOL_DB_DRIVER: sqlite
+      LINKSOSMOL_SQLITE_PATH: /data/linksosmol.db
+      LINKSOSMOL_API_KEY_FILE: /run/secrets/api_key
+    secrets:
+      - api_key
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+secrets:
+  api_key:
+    file: ./secrets/api-key

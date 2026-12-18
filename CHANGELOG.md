@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.1
+
+- Include the Docker Compose file so `make up` starts the local SQLite stack from a checkout.
+
 ## v0.1.0
 
 - Create, list, edit and delete short links through an API key protected REST API.
