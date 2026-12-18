@@ -6,7 +6,7 @@ require (
 	github.com/modelcontextprotocol/go-sdk v1.8.0
 	github.com/psyb0t/aichteeteapee v1.18.0
 	github.com/psyb0t/common-go v0.9.1
-	github.com/psyb0t/ctxerrors v0.9.0
+	github.com/psyb0t/ctxerrors v0.9.2
 	github.com/psyb0t/ctxscope v1.0.3
 	github.com/psyb0t/goenv v1.0.11
 	github.com/psyb0t/gonfiguration v1.6.4
