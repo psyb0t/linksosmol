@@ -9,7 +9,7 @@ require (
 	github.com/psyb0t/ctxerrors v0.9.0
 	github.com/psyb0t/ctxscope v1.0.3
 	github.com/psyb0t/goenv v1.0.11
-	github.com/psyb0t/gonfiguration v1.6.4
+	github.com/psyb0t/gonfiguration v1.6.5
 	github.com/psyb0t/slogging v1.7.1
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
