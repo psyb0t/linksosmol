@@ -1,0 +1,12 @@
+name: collaborators-only
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+jobs:
+  gate:
+    uses: psyb0t/reusable-github-workflows/.github/workflows/collaborators-only-workflow.yml@master
+    with:
+      close_message: "This repository accepts pull requests from collaborators. Please open an issue."
+      lock: true

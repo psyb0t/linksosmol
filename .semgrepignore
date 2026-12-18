@@ -1,0 +1,12 @@
+vendor/
+build/
+data/
+secrets/
+.env*
+.testing/
+.cover/
+website/node_modules/
+website/.corepack/
+website/.pnpm-store/
+website/.docusaurus/
+website/build/

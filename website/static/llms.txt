@@ -1,0 +1,8 @@
+# linksosmol
+
+> A self-hosted short-link service with API key authentication, SQLite or PostgreSQL storage, and configurable HTTP or HTML redirects.
+
+- [Getting started](https://psyb0t.github.io/linksosmol/getting-started/)
+- [HTTP API](https://psyb0t.github.io/linksosmol/http-api/)
+- [Redirect behavior](https://psyb0t.github.io/linksosmol/redirects/)
+- [Configuration](https://psyb0t.github.io/linksosmol/configuration/)
