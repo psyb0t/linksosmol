@@ -117,4 +117,4 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: psyb0t/reusable-github-workflows/.github/workflows/mcp-registry-publish.yml@162901c78548da606aab76c47225c291c94e62b8
+    uses: psyb0t/reusable-github-workflows/.github/workflows/mcp-registry-publish.yml@8c78814cbaf95bb7d88c3097a3f2b94cd9263d91
