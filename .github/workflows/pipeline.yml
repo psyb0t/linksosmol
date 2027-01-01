@@ -102,7 +102,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/')
     permissions:
       contents: read
-    uses: psyb0t/reusable-github-workflows/.github/workflows/clawhub-publish.yml@162901c78548da606aab76c47225c291c94e62b8
+    uses: psyb0t/reusable-github-workflows/.github/workflows/clawhub-publish.yml@8c78814cbaf95bb7d88c3097a3f2b94cd9263d91
     with:
       cli_version: "0.28.0"
       skill_names: '["linksosmol"]'
